@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbe0eb" />
+    <meta name="description" content="Um encontro cheio de cor, carinho e amor. Venha celebrar a chegada da Aria em dezembro de 2026." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chá da Aria · Dezembro de 2026" />
+    <meta property="og:description" content="Nosso céu ganhou uma nova cor. Você faz parte dessa história!" />
+    <meta property="og:image" content="./assets/social-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chá da Aria · Un encuentro lleno de amor · Dezembro / Diciembre de 2026" />
+    <title>Chá da Aria · Um encontro cheio de amor</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preload" href="./assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./event-config.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#convite" data-i18n="skip">Ir para o convite</a>
+
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="icon-rainbow" viewBox="0 0 48 36">
+          <path d="M5 31v-7a19 19 0 0 1 38 0v7" fill="none" stroke="#e981a8" stroke-width="5" stroke-linecap="round" />
+          <path d="M13 31v-7a11 11 0 0 1 22 0v7" fill="none" stroke="#e6c05d" stroke-width="5" stroke-linecap="round" />
+          <path d="M21 31v-7a3 3 0 0 1 6 0v7" fill="none" stroke="#af8bd6" stroke-width="5" stroke-linecap="round" />
+        </symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
+        <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6" /></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="3" /><path d="M8 3v5m8-5v5M4 11h16m-11 4h1m4 0h1m-6 3h1" /></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.2" /></symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 6.9l-1.1-1.1a5 5 0 0 0-7.1 7.1L12 21l8.2-8.1a5 5 0 0 0 0-7.1Z" /></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2" /></symbol>
+        <symbol id="icon-gift" viewBox="0 0 24 24"><path d="M5 12v8h14v-8M12 7v13" /><rect x="3" y="7" width="18" height="5" rx="1" /><path d="M12 7C6 8 5 2 8 2c3 0 4 5 4 5Zm0 0c6 1 7-5 4-5-3 0-4 5-4 5Z" /></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" /></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.1-4.8a8.5 8.5 0 1 1 16.4-3.7Z" /><path d="M8.3 7.5c-.8 0-1 1-.8 2 .6 3 3.3 5.7 6.3 6.3 1 .2 2-.1 2-.9l-.1-1.5-2-1-.9 1c-1.7-.7-2.7-1.7-3.4-3.4l1-.9-1-2Z" /></symbol>
+        <symbol id="icon-sparkle" viewBox="0 0 32 32"><path d="M16 1c0 11-4 15-15 15 11 0 15 4 15 15 0-11 4-15 15-15C20 16 16 12 16 1Z" fill="currentColor" /></symbol>
+        <symbol id="icon-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" /><path d="M16 2v3m0 22v3M2 16h3m22 0h3M6 6l2 2m16 16 2 2M6 26l2-2M24 8l2-2" /></symbol>
+        <symbol id="icon-cloud" viewBox="0 0 130 65"><path d="M22 59C-1 59-3 29 20 26 16 3 51-5 62 15 82-1 107 13 103 32c29-7 35 27 11 27Z" fill="currentColor" /></symbol>
+        <symbol id="icon-bow" viewBox="0 0 100 80"><path d="M47 35 22 12C7 0 1 14 6 33c4 17 19 20 41 10M53 35l25-23C93 0 99 14 94 33c-4 17-19 20-41 10" fill="#ee91b7" stroke="#c76292" stroke-width="1.5" /><path d="M43 42c-2 12-7 22-18 31l17-2 9-20 9 20 17 2C66 64 61 54 57 42" fill="#e57daa" stroke="#c76292" stroke-width="1.5" /><path d="M15 22 43 38M85 22 57 38" fill="none" stroke="#f9c8dc" stroke-width="3" stroke-linecap="round" /><rect x="41" y="30" width="18" height="19" rx="7" fill="#d86b9a" /><path d="M45 33v12" stroke="#f5b6d0" stroke-width="2" stroke-linecap="round" /></symbol>
+        <symbol id="party-balloons" viewBox="0 0 120 230"><g fill="none" stroke="#a48bb5" stroke-width="1.3"><path d="M30 78c-3 47 32 63 34 131M69 55c11 61-14 94-5 154M94 108c-12 30-37 54-30 101" /></g><ellipse cx="30" cy="49" rx="24" ry="32" fill="#ed92b7" transform="rotate(-15 30 49)" /><path d="m31 80-4 7 9-2" fill="#d977a1" /><ellipse cx="69" cy="28" rx="21" ry="28" fill="#b39adf" transform="rotate(8 69 28)" /><path d="m66 55-4 7 8 1" fill="#967bc4" /><ellipse cx="94" cy="81" rx="22" ry="29" fill="#f2cb76" transform="rotate(16 94 81)" /><path d="m88 108-6 6 9 2" fill="#d8ac56" /><g fill="none" stroke="#fff7fd" stroke-width="3" opacity=".7" stroke-linecap="round"><path d="M17 31c-5 6-5 12-3 17M60 13c-3 4-5 9-4 14M85 66c-4 4-6 8-5 12" /></g><path d="M63 177c-25-17-23 12 0 3 25-17 27 12 0 0m0 0-10 16m10-16 13 13" fill="none" stroke="#b76993" stroke-width="2" stroke-linecap="round" /></symbol>
+      </defs>
+    </svg>
+
+    <div class="page-top">
+      <header class="site-header wrap">
+        <a class="brand" href="#convite" aria-label="Chá da Aria" data-i18n-aria="brand">
+          <svg class="brand-rainbow" aria-hidden="true"><use href="#icon-rainbow" /></svg>
+          <span data-i18n="brand">Chá da Aria</span><span class="brand-dot">.</span>
+        </a>
+        <span class="header-note" data-i18n="headerNote">UM ARCO-ÍRIS DE AMOR PARA A NOSSA MENINA</span>
+        <nav class="language-switch" aria-label="Idioma">
+          <button class="language-button" type="button" data-language="pt" lang="pt" aria-label="Português" aria-pressed="true">PT</button>
+          <span aria-hidden="true">/</span>
+          <button class="language-button" type="button" data-language="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="convite" class="hero wrap" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow entrance" style="--delay: .05s">
+              <svg class="icon small-sun" aria-hidden="true"><use href="#icon-sun" /></svg>
+              <span data-i18n="eyebrow">VEM AÍ O CHÁ DE BEBÊ DA NOSSA MENINA</span>
+            </div>
+            <h1 id="hero-title" class="entrance" style="--delay: .15s">
+              <span data-i18n="titleLine1">Uma menina.</span>
+              <span data-i18n="titleLine2">Um arco-íris.</span>
+              <span class="title-last"><em data-i18n="titleLine3">Muito amor!</em><svg class="title-sparkle" aria-hidden="true"><use href="#icon-sparkle" /></svg></span>
+            </h1>
+            <p class="hero-description entrance" style="--delay: .25s" data-i18n="intro">Nossa pequena Aria merece uma festa de todas as cores!
+Vem celebrar esse comecinho com abraços, risadas e carinho.</p>
+            <div class="hero-actions entrance" style="--delay: .35s">
+              <button class="button button-primary" type="button" data-action="directions"><span data-i18n="directionsButton">Como chegar</span><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg></button>
+              <a class="text-link details-link" href="#detalhes"><span data-i18n="detailsButton">Ver os detalhes</span><svg class="icon" aria-hidden="true"><use href="#icon-down" /></svg></a>
+            </div>
+            <div class="little-note entrance" style="--delay: .45s">
+              <span class="mini-hearts" aria-hidden="true"><span><svg><use href="#icon-heart" /></svg></span><span><svg><use href="#icon-heart" /></svg></span><span><svg><use href="#icon-heart" /></svg></span></span>
+              <span data-i18n="littleNote">Tem um lugarzinho especial para você.</span>
+            </div>
+          </div>
+
+          <div class="hero-art entrance" style="--delay: .2s">
+            <div class="art-halo" aria-hidden="true"></div>
+            <svg class="party-garland" viewBox="0 0 235 92" aria-hidden="true"><path d="M2 8c63 56 150 64 230 12" fill="none" stroke="#b18ab2" stroke-width="1.5" /><path d="m16 20 9 31 19-14Z" fill="#e685ad" /><path d="m53 40 14 29 16-21Z" fill="#b79cde" /><path d="m94 50 18 27 13-26Z" fill="#edc269" /><path d="m137 50 22 23 9-28Z" fill="#91c5ac" /><path d="m179 39 25 18 3-30Z" fill="#f0a581" /></svg>
+            <svg class="card-bow" aria-hidden="true"><use href="#icon-bow" /></svg>
+            <svg class="floating-heart heart-pink" aria-hidden="true"><use href="#icon-heart" /></svg>
+            <svg class="floating-heart heart-lilac" aria-hidden="true"><use href="#icon-heart" /></svg>
+            <svg class="floating-cloud cloud-back" aria-hidden="true"><use href="#icon-cloud" /></svg>
+            <svg class="art-sparkle sparkle-one" aria-hidden="true"><use href="#icon-sparkle" /></svg>
+            <svg class="art-sparkle sparkle-two" aria-hidden="true"><use href="#icon-sparkle" /></svg>
+            <svg class="little-flower flower-back" viewBox="0 0 64 64" aria-hidden="true"><g fill="#e6bd9e"><ellipse cx="32" cy="17" rx="9" ry="15" /><ellipse cx="32" cy="47" rx="9" ry="15" /><ellipse cx="17" cy="32" rx="15" ry="9" /><ellipse cx="47" cy="32" rx="15" ry="9" /><ellipse cx="21" cy="21" rx="9" ry="14" transform="rotate(-45 21 21)" /><ellipse cx="43" cy="43" rx="9" ry="14" transform="rotate(-45 43 43)" /><ellipse cx="21" cy="43" rx="9" ry="14" transform="rotate(45 21 43)" /><ellipse cx="43" cy="21" rx="9" ry="14" transform="rotate(45 43 21)" /></g><circle cx="32" cy="32" r="11" fill="#bd8b60" /></svg>
+
+            <div class="invitation-card" id="invitation-card">
+              <div class="card-border" aria-hidden="true"></div>
+              <p class="card-overline" data-i18n="cardOverline">um pouquinho do céu vem aí</p>
+              <svg class="main-rainbow" viewBox="0 0 360 252" role="img" data-i18n-aria="rainbowAlt" aria-label="Arco-íris rosa, pêssego, amarelo, verde e lilás com nuvenzinhas sorridentes">
+                <defs>
+                  <filter id="rainbow-texture"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="7" result="noise" /><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" /></filter>
+                </defs>
+                <g class="rainbow-arcs" fill="none" stroke-linecap="round" stroke-width="22" filter="url(#rainbow-texture)">
+                  <path pathLength="1" d="M43 207v-51C43 0 317 0 317 156v51" stroke="#e981a8" style="--arc-delay: .4s" />
+                  <path pathLength="1" d="M72 207v-50C72 39 288 39 288 157v50" stroke="#f0aa79" style="--arc-delay: .52s" />
+                  <path pathLength="1" d="M101 207v-48C101 78 259 78 259 159v48" stroke="#e6c05d" style="--arc-delay: .64s" />
+                  <path pathLength="1" d="M130 207v-46c0-45 100-45 100 0v46" stroke="#87bca0" style="--arc-delay: .76s" />
+                  <path pathLength="1" d="M159 207v-45c0-13 42-13 42 0v45" stroke="#af8bd6" style="--arc-delay: .88s" />
+                </g>
+                <g fill="#fff7fb">
+                  <path d="M10 224c-9-14 2-27 16-26-3-20 29-27 36-7 15-7 29 7 24 20 19 0 22 22 4 26H22c-7 0-12-6-12-13Z" />
+                  <path d="M266 222c-5-13 6-26 19-21-3-22 29-31 37-10 16-5 31 12 21 25 18 2 18 22 1 22h-65c-8 0-13-7-13-16Z" />
+                </g>
+                <g fill="#795c70"><circle cx="34" cy="218" r="1.6" /><circle cx="48" cy="218" r="1.6" /><circle cx="295" cy="219" r="1.6" /><circle cx="309" cy="219" r="1.6" /></g>
+                <g fill="none" stroke="#795c70" stroke-width="1.3" stroke-linecap="round"><path d="M38 222q3 4 6 0M299 223q3 4 6 0" /></g>
+                <g fill="#f0b0c6" opacity=".7"><ellipse cx="28" cy="222" rx="3" ry="2" /><ellipse cx="54" cy="222" rx="3" ry="2" /><ellipse cx="289" cy="223" rx="3" ry="2" /><ellipse cx="315" cy="223" rx="3" ry="2" /></g>
+                <g stroke="#d4a05c" stroke-width="1.7" stroke-linecap="round"><path d="M24 87v14m-7-7h14M332 128v12m-6-6h12" /><path d="m280 31 2 4m8 6 4 2m-13 3-2 4" /></g>
+                <path d="M175 219c-11-8-18 4 5 16 23-12 16-24 5-16l-5 4Z" fill="#d876a1" />
+              </svg>
+              <p class="card-event" data-i18n="cardEvent">Chá de bebê da</p>
+              <p class="card-name">Aria<span class="name-star" aria-hidden="true">✧</span></p>
+              <p class="card-caption" data-i18n="cardCaption">pequena no tamanho, infinita no amor.</p>
+              <div class="card-divider" aria-hidden="true"><span></span><svg><use href="#icon-heart" /></svg><span></span></div>
+              <p class="card-month" data-i18n="eventMonth">DEZEMBRO DE 2026</p>
+              <span class="card-colors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="art-sticker"><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg><span data-i18n="artSticker">você faz parte
+dessa história</span></div>
+            <div class="art-handnote" aria-hidden="true"><svg viewBox="0 0 88 51"><path d="M5 6C25 39 64 46 81 18m-17 7 18-9-1 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="artHandnote">feito de amor!</span></div>
+          </div>
+        </section>
+
+        <section id="detalhes" class="event-details wrap" aria-labelledby="details-title">
+          <div class="details-heading"><span class="small-label" id="details-title" data-i18n="detailsLabel">UM DIA PARA GUARDAR NO CORAÇÃO</span><span class="pending-label"><span class="status-dot"></span><span data-i18n="pendingLabel">Os detalhes estão ganhando cor</span></span></div>
+          <div class="detail-grid">
+            <article class="detail-item"><span class="detail-icon icon-peach"><svg class="icon" aria-hidden="true"><use href="#icon-calendar" /></svg></span><div><h2 data-i18n="dateLabel">QUANDO</h2><p class="detail-value" id="event-date" data-i18n="dateValue">12 de dezembro de 2026</p><p class="detail-note" id="calendar-label">Sábado</p></div></article>
+            <article class="detail-item" id="time-detail" hidden><span class="detail-icon icon-lavender"><svg class="icon" aria-hidden="true"><use href="#icon-clock" /></svg></span><div><h2 data-i18n="timeLabel">QUE HORAS</h2><p class="detail-value" id="event-time" data-i18n="timeValue">Sem pressa de ser feliz</p><p class="detail-note" id="time-note" data-i18n="timeNote">Horário a confirmar</p></div></article>
+            <article class="detail-item"><span class="detail-icon icon-sage"><svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg></span><div><h2 data-i18n="locationLabel">ONDE</h2><p class="detail-value" id="event-venue">Rua C, 160</p><p class="detail-note" id="event-address">Loteamento Boa Vista<br>São Sebastião do Caí, RS</p><button class="inline-link" type="button" data-action="directions"><span data-i18n="directionsButton">Como chegar</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></button></div></article>
+          </div>
+        </section>
+
+        <div class="between-note wrap"><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg><p data-i18n="betweenNote">O melhor presente é ter você pertinho.</p><span class="tiny-sparkles" aria-hidden="true">✧</span></div>
+
+        <section class="love-section" aria-labelledby="love-title">
+          <svg class="section-wave" viewBox="0 0 1440 55" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C160 41 290-16 490 3s270 36 480 1 310-13 470 4v47H0Z" fill="#edacc9" /><path d="M0 25C160 52 290-7 490 14s270 36 480 1 310-13 470 4v36H0Z" fill="#e9bee8" /><path d="M0 35C160 62 290 0 490 24S760 60 970 25s310-13 470 4v26H0Z" fill="currentColor" /></svg>
+          <div class="love-inner wrap">
+            <svg class="love-sparkle" aria-hidden="true"><use href="#icon-sparkle" /></svg>
+            <p class="handwritten" data-i18n="loveOverline">vem que vai ter amor de todas as cores!</p>
+            <h2 id="love-title" data-i18n="loveTitle">Um chá de bebê, um montão de amor e uma menina muito esperada.</h2>
+            <p class="love-description" data-i18n="loveDescription">Entre abraços, sorrisos e todas as cores do arco-íris, vamos celebrar a chegada da nossa pequena Aria. Vai ser lindo ter você aqui.</p>
+            <svg class="love-balloons balloons-left" aria-hidden="true"><use href="#party-balloons" /></svg>
+            <svg class="love-balloons balloons-right" aria-hidden="true"><use href="#party-balloons" /></svg>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer wrap">
+        <div class="footer-brand"><svg aria-hidden="true"><use href="#icon-rainbow" /></svg><span data-i18n="footerNote">Feito de amor. E de todas as cores.</span></div>
+        <button class="heart-button" type="button" data-action="love" data-i18n-aria="sendLove" aria-label="Espalhar um pouquinho de amor"><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg></button>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg><span id="toast-text"></span></div>
+    <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+    <noscript><p class="noscript-note">Chá da Aria · 12/12/2026 · Rua C, 160, Loteamento Boa Vista, São Sebastião do Caí, RS.</p></noscript>
+  </body>
+</html>

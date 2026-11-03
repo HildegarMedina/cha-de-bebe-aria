@@ -1,0 +1,10 @@
+{
+  "name": "cha-da-aria",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Una invitación de baby shower bilingüe, ligera y hecha con amor.",
+  "scripts": {
+    "dev": "python3 -m http.server 5173 --bind 0.0.0.0",
+    "start": "python3 -m http.server 5173 --bind 0.0.0.0"
+  }
+}
