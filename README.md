@@ -31,3 +31,5 @@ HTML, CSS, JavaScript y SVG nativos, sin dependencias ni compilación. Fuentes i
 Referencias de diseño: `DESIGN-NOTES.md`. Licencias: `assets/fonts/LICENSES.md`.
 
 Para publicar, sube esta carpeta a cualquier hosting estático.
+
+Los enlaces a CSS y JavaScript en `index.html` incluyen `?v=7b7d447` para renovar la caché. Al publicar cambios en esos archivos, actualiza ese valor en los tres enlaces. Si el hosting también guarda el HTML en caché, purga su caché después de subir `index.html`.
