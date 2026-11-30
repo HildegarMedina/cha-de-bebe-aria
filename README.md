@@ -19,10 +19,11 @@ Abre `/`. Si hay Node instalado, también puedes usar `npm run dev`.
 Se editan en `event-config.js`:
 
 - **Fecha:** 12 de diciembre de 2026 (`date: "2026-12-12"`).
-- **Dirección:** Lot. São José, Rua Vereado José Goulart, Salón de la iglesia.
-- `venueTranslations` contiene el nombre del salón en español y portugués; `venue` se usa para buscar la ruta en el mapa.
+- **Lugar:** salón de la Igreja São José.
+- **Dirección:** Lot. São José, Rua Vereado José Goulart.
+- `venueTranslations` contiene el nombre del lugar en español y portugués; `venue` se usa para buscar la ruta en el mapa cuando no hay un enlace específico.
 - **Horario:** se omite porque no se ha proporcionado. Si se completa `startsAt` con una fecha ISO y zona horaria, aparecerá en la carta.
-- `mapsUrl` permite usar un enlace de mapa específico. Si está vacío, la dirección genera la ruta de Google Maps.
+- **Google Maps:** [Igreja São José](https://maps.app.goo.gl/dgH89NcJ8yasY7Vp7). `mapsUrl` contiene el enlace exacto compartido para la iglesia y se usa en ambos botones «Cómo llegar». Si está vacío, la dirección genera la ruta de Google Maps.
 
 ## Diseño y archivos
 
@@ -32,4 +33,4 @@ Referencias de diseño: `DESIGN-NOTES.md`. Licencias: `assets/fonts/LICENSES.md`
 
 Para publicar, sube esta carpeta a cualquier hosting estático.
 
-Los enlaces a CSS y JavaScript en `index.html` incluyen `?v=7b7d447` para renovar la caché. Al publicar cambios en esos archivos, actualiza ese valor en los tres enlaces. Si el hosting también guarda el HTML en caché, purga su caché después de subir `index.html`.
+Los enlaces a CSS y JavaScript en `index.html` incluyen un parámetro `v` para renovar la caché. Al publicar cambios en esos archivos, actualiza ese valor en los tres enlaces. Si el hosting también guarda el HTML en caché, purga su caché después de subir `index.html`.

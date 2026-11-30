@@ -11,11 +11,11 @@ window.ARIA_EVENT = {
   startsAt: null,
   endsAt: null,
   timeZone: null,
-  venue: "Salão da igreja",
+  venue: "Igreja São José",
   venueTranslations: {
-    pt: "Salão da igreja",
-    es: "Salón de la iglesia",
+    pt: "Igreja São José",
+    es: "Igreja São José",
   },
   address: "Lot. São José\nRua Vereado José Goulart",
-  mapsUrl: "",
+  mapsUrl: "https://maps.app.goo.gl/dgH89NcJ8yasY7Vp7",
 };
