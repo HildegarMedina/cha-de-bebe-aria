@@ -11,7 +11,11 @@ window.ARIA_EVENT = {
   startsAt: null,
   endsAt: null,
   timeZone: null,
-  venue: "",
-  address: "Rua C, 160\nLoteamento Boa Vista\nSão Sebastião do Caí, RS",
+  venue: "Salão da igreja",
+  venueTranslations: {
+    pt: "Salão da igreja",
+    es: "Salón de la iglesia",
+  },
+  address: "Lot. São José\nRua Vereado José Goulart",
   mapsUrl: "",
 };

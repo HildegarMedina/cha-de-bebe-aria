@@ -5,11 +5,11 @@
         "skip": "Ir para o convite",
         "brand": "Chá da Aria",
         "headerNote": "UM ARCO-ÍRIS DE AMOR PARA A NOSSA MENINA",
-        "eyebrow": "VEM AÍ O CHÁ DE BEBÊ DA NOSSA MENINA",
-        "titleLine1": "Uma menina.",
-        "titleLine2": "Um arco-íris.",
-        "titleLine3": "Muito amor!",
-        "intro": "Nossa pequena Aria merece uma festa de todas as cores!\nVem celebrar esse comecinho com abraços, risadas e carinho.",
+        "eyebrow": "Chegou o dia de celebrar",
+        "titleLine1": "O chá de bebê da",
+        "titleLine2": "nossa bebê arco-íris",
+        "titleLine3": "Aria",
+        "intro": "Estamos à espera da sua chegada e queremos compartilhar nossa alegria em uma celebração com pessoas especiais como vocês são para nós.",
         "detailsButton": "Ver os detalhes",
         "littleNote": "Tem um lugarzinho especial para você.",
         "cardOverline": "um pouquinho do céu vem aí",
@@ -17,7 +17,7 @@
         "cardCaption": "pequena no tamanho, infinita no amor.",
         "eventMonth": "DEZEMBRO DE 2026",
         "rainbowAlt": "Arco-íris rosa, pêssego, amarelo, verde e lilás com nuvenzinhas sorridentes",
-        "artSticker": "você faz parte\ndessa história",
+        "artSticker": "Queremos que você faça parte desta história",
         "artHandnote": "feito de amor!",
         "detailsLabel": "UM DIA PARA GUARDAR NO CORAÇÃO",
         "pendingLabel": "12 de dezembro · um encontro com carinho",
@@ -29,7 +29,7 @@
         "locationLabel": "ONDE",
         "directionsButton": "Como chegar",
         "betweenNote": "O melhor presente é ter você pertinho.",
-        "loveOverline": "vem que vai ter amor de todas as cores!",
+        "loveOverline": "Venha aproveitar este dia com a gente.",
         "loveTitle": "Um chá de bebê, um montão de amor e uma menina muito esperada.",
         "loveDescription": "Entre abraços, sorrisos e todas as cores do arco-íris, vamos celebrar a chegada da nossa pequena Aria. Vai ser lindo ter você aqui.",
         "footerNote": "Feito de amor. E de todas as cores.",
@@ -40,13 +40,13 @@
     },
     "es": {
         "skip": "Ir a la invitación",
-        "brand": "Chá de Aria",
+        "brand": "Baby shower de Aria",
         "headerNote": "UN ARCOÍRIS DE AMOR PARA NUESTRA NIÑA",
-        "eyebrow": "¡LLEGA EL BABY SHOWER DE NUESTRA NIÑA!",
-        "titleLine1": "Una niña.",
-        "titleLine2": "Un arcoíris.",
-        "titleLine3": "¡Mucho amor!",
-        "intro": "¡Nuestra pequeña Aria merece una fiesta de todos los colores!\nVen a celebrar este comienzo con abrazos, risas y cariño.",
+        "eyebrow": "Llegó el día de celebrar",
+        "titleLine1": "El baby shower de",
+        "titleLine2": "nuestra bebé arcoíris",
+        "titleLine3": "Aria",
+        "intro": "Estamos a la espera de su llegada y queremos compartir nuestra alegría en una celebración con personas especiales como lo son ustedes para nosotros.",
         "detailsButton": "Ver los detalles",
         "littleNote": "Hay un lugarcito especial para ti.",
         "cardOverline": "un pedacito de cielo está por llegar",
@@ -54,7 +54,7 @@
         "cardCaption": "pequeña en tamaño, infinita en amor.",
         "eventMonth": "DICIEMBRE DE 2026",
         "rainbowAlt": "Arcoíris rosa, melocotón, amarillo, verde y lila con nubecitas sonrientes",
-        "artSticker": "eres parte de\nesta historia",
+        "artSticker": "Queremos que formes parte de esta historia",
         "artHandnote": "¡hecho de amor!",
         "detailsLabel": "UN DÍA PARA GUARDAR EN EL CORAZÓN",
         "pendingLabel": "12 de diciembre · un encuentro con cariño",
@@ -66,13 +66,13 @@
         "locationLabel": "DÓNDE",
         "directionsButton": "Cómo llegar",
         "betweenNote": "El mejor regalo es tenerte cerquita.",
-        "loveOverline": "¡ven, habrá amor de todos los colores!",
+        "loveOverline": "Ven y disfruta de este día con nosotros.",
         "loveTitle": "Un baby shower, un montón de amor y una niña muy esperada.",
         "loveDescription": "Entre abrazos, sonrisas y todos los colores del arcoíris, celebraremos la llegada de nuestra pequeña Aria. Será precioso tenerte aquí.",
         "footerNote": "Hecho de amor. Y de todos los colores.",
         "sendLove": "Repartir un poquito de amor",
         "loveSent": "¡Un poquito de amor lo hace todo más bonito!",
-        "pageTitle": "Chá de Aria · Un encuentro lleno de amor",
+        "pageTitle": "Baby shower de Aria · Un encuentro lleno de amor",
         "pageDescription": "Un encuentro lleno de color, cariño y amor. Ven a celebrar la llegada de Aria en diciembre de 2026."
     }
 };
@@ -105,7 +105,7 @@
       }
     }
     const address = (config.address || "").split("\n");
-    if (address[0]) $("#event-venue").textContent = config.venue || address[0];
+    if (address[0]) $("#event-venue").textContent = config.venueTranslations?.[language] || config.venue || address[0];
     $("#event-address").textContent = (config.venue ? address : address.slice(1)).join("\n");
     if (remember) { try { localStorage.setItem("aria-language",language); } catch { /* Optional language preference. */ } }
   }
@@ -142,7 +142,7 @@
     if(motion.matches || event.pointerType!=="mouse") return;
     const rect=art.getBoundingClientRect();
     const x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;
-    card.style.transform=`perspective(1000px) rotate(7deg) rotateY(${x*7}deg) rotateX(${-y*5}deg)`;
+    card.style.transform=`perspective(1000px) rotate(3deg) rotateY(${x*4}deg) rotateX(${-y*3}deg)`;
   });
   art.addEventListener("pointerleave",()=>{card.style.transform=""});
   const requested=new URLSearchParams(location.search).get("lang"), preference=saved();
