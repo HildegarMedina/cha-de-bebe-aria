@@ -22,9 +22,8 @@
         "dateLabel": "QUANDO",
         "calendarButton": "Adicionar ao calendário",
         "dateValue": "Sábado, 12 de dezembro de 2026",
-        "timeLabel": "QUE HORAS",
-        "timeValue": "Sem pressa de ser feliz",
-        "timeNote": "Horário a confirmar",
+        "timePrefix": "Às",
+        "timeValue": "Às 16:00",
         "locationLabel": "ONDE",
         "directionsButton": "Como chegar",
         "betweenNote": "O melhor presente é ter você pertinho.",
@@ -58,9 +57,8 @@
         "dateLabel": "CUÁNDO",
         "calendarButton": "Añadir al calendario",
         "dateValue": "Sábado, 12 de diciembre de 2026",
-        "timeLabel": "A QUÉ HORA",
-        "timeValue": "Sin prisa por ser felices",
-        "timeNote": "Horario por confirmar",
+        "timePrefix": "A las",
+        "timeValue": "A las 4:00 p. m.",
         "locationLabel": "DÓNDE",
         "directionsButton": "Cómo llegar",
         "betweenNote": "El mejor regalo es tenerte cerquita.",
@@ -101,6 +99,13 @@
         $("#event-date").textContent = formattedDate.charAt(0).toLocaleUpperCase(document.documentElement.lang) + formattedDate.slice(1);
       }
     }
+    const startsAt = config.startsAt ? new Date(config.startsAt) : null;
+    const hasTime = startsAt && !Number.isNaN(startsAt.getTime());
+    $("#event-time").hidden = !hasTime;
+    if (hasTime) {
+      const time = new Intl.DateTimeFormat(document.documentElement.lang, { hour: "numeric", minute: "2-digit", hour12: language === "es", timeZone: config.timeZone || "America/Sao_Paulo" }).format(startsAt);
+      $("#event-time").textContent = t("timePrefix") + " " + time;
+    }
     const address = (config.address || "").split("\n");
     if (address[0]) $("#event-venue").textContent = config.venueTranslations?.[language] || config.venue || address[0];
     $("#event-address").textContent = (config.venue ? address : address.slice(1)).join("\n");
@@ -131,7 +136,9 @@
     menu.hidden = !event;
     if (!event) return;
     const dateValues = event.dates.map(line => line.slice(line.indexOf(":") + 1));
+    if (dateValues.length === 1) dateValues.push(dateValues[0]);
     const params = new URLSearchParams({ action: "TEMPLATE", text: event.title, dates: dateValues.join("/"), details: event.description, location: event.address });
+    if (config.timeZone) params.set("ctz", config.timeZone);
     $("#google-calendar").href = "https://calendar.google.com/calendar/render?" + params;
   }
   function downloadCalendar() {

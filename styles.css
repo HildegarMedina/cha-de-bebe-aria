@@ -113,7 +113,7 @@ h1 em{font-weight:400;color:var(--terracotta)}
 .detail-item{display:flex;align-items:center;gap:20px;padding:28px;border:1px solid #edb59c;border-radius:18px;background:#fbd6c2;box-shadow:0 4px 0 #d4a19109}
 .detail-item>div{min-width:0}
 .detail-item:nth-child(2){background:#e5d7fa;border-color:#cdb4e7}
-.detail-item:nth-child(3){background:#d7ebd7;border-color:#b1cfac}
+.detail-item:last-child{background:#d7ebd7;border-color:#b1cfac}
 .detail-icon{display:grid;place-items:center;width:45px;height:47px;flex:0 0 45px;border-radius:17px 17px 12px 12px;transform:rotate(-6deg)}
 .detail-icon .icon{transform:rotate(6deg);width:22px;height:22px;stroke-width:1.35}
 .icon-peach{background:#f5bc9b;color:#9d5b39}.icon-lavender{background:#d3baef;color:#7f53a9}.icon-sage{background:#bcdab6;color:#597d50}
@@ -302,3 +302,5 @@ textarea{resize:vertical;min-height:65px;max-height:160px}
 .calendar-options{display:grid;gap:4px;margin-top:8px;padding:6px;border:1px solid var(--line);border-radius:12px;background:#fff6f9}
 .calendar-option{display:block;width:100%;border:0;border-radius:8px;background:transparent;padding:12px;text-align:left;font:inherit;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
 .calendar-option:hover{background:#f8d9e7}
+
+.event-time{font-size:22px;font-weight:600;line-height:1.4;margin:12px 0 0}

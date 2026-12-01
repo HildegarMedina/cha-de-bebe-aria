@@ -8,9 +8,9 @@ window.ARIA_EVENT = {
   year: 2026,
   month: 12,
   date: "2026-12-12",
-  startsAt: null,
+  startsAt: "2026-12-12T16:00:00-03:00",
   endsAt: null,
-  timeZone: null,
+  timeZone: "America/Sao_Paulo",
   venue: "Igreja São José",
   venueTranslations: {
     pt: "Igreja São José",

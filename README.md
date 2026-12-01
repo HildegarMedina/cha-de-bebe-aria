@@ -23,7 +23,7 @@ Se editan en `event-config.js`:
 - **Dirección:** Loteamento São José, Rua Vereador José Goulart.
 - `venueTranslations` contiene el nombre del lugar en español y portugués; `venue` se usa para buscar la ruta en el mapa cuando no hay un enlace específico.
 - **Calendario:** el botón de la tarjeta «Quando / Cuándo» ofrece Google Calendar y descarga para iPhone / Apple Calendar, sin API. Sin horario confirmado, crea un evento de todo el día; si se configuran `startsAt` y `endsAt`, usa esas horas.
-- **Horario:** se omite porque no se ha proporcionado. Si se completa `startsAt` con una fecha ISO y zona horaria, aparecerá en la carta.
+- **Horario:** 16:00 (4:00 p. m.), zona `America/Sao_Paulo` (UTC−03:00). Aparece dentro de «Quando / Cuándo». Los calendarios guardan esa misma hora; no se ha indicado hora de finalización.
 - **Google Maps:** [Igreja São José](https://maps.app.goo.gl/dgH89NcJ8yasY7Vp7). `mapsUrl` contiene el enlace exacto compartido para la iglesia y se usa en ambos botones «Cómo llegar». Si está vacío, la dirección genera la ruta de Google Maps.
 
 ## Diseño y archivos
