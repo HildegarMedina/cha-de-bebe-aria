@@ -29,9 +29,18 @@ jobs:
           cp index.html styles.css app.js event-config.js _site/
           cp -R assets _site/assets
           touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - name: Subir sitio
+        id: artifact
+        uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages
           path: _site
       - name: Publicar
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/github-script@v8
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
+        with:
+          script: |
+            const deploy = require('./.github/scripts/deploy-pages.cjs');
+            await deploy({ github, context, core, artifactId: process.env.PAGES_ARTIFACT_ID });
