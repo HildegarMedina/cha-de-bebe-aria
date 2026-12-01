@@ -15,19 +15,17 @@
         "cardOverline": "um pouquinho do céu vem aí",
         "cardEvent": "Chá de bebê da",
         "cardCaption": "pequena no tamanho, infinita no amor.",
-        "eventMonth": "DEZEMBRO DE 2026",
         "rainbowAlt": "Arco-íris rosa, pêssego, amarelo, verde e lilás com nuvenzinhas sorridentes",
         "artSticker": "Queremos que você faça parte desta história",
         "artHandnote": "feito de amor!",
         "detailsLabel": "UM DIA PARA GUARDAR NO CORAÇÃO",
-        "pendingLabel": "12 de dezembro · um encontro com carinho",
         "dateLabel": "QUANDO",
-        "dateValue": "Dezembro de 2026",
+        "calendarButton": "Adicionar ao calendário",
+        "dateValue": "Sábado, 12 de dezembro de 2026",
         "timeLabel": "QUE HORAS",
         "timeValue": "Sem pressa de ser feliz",
         "timeNote": "Horário a confirmar",
         "locationLabel": "ONDE",
-        "venueRoom": "Salão da igreja",
         "directionsButton": "Como chegar",
         "betweenNote": "O melhor presente é ter você pertinho.",
         "loveOverline": "Venha aproveitar este dia com a gente.",
@@ -37,7 +35,7 @@
         "sendLove": "Espalhar um pouquinho de amor",
         "loveSent": "Um pouquinho de amor deixa tudo mais bonito!",
         "pageTitle": "Chá da Aria · Um encontro cheio de amor",
-        "pageDescription": "Um encontro cheio de cor, carinho e amor. Venha celebrar a chegada da Aria em dezembro de 2026."
+        "pageDescription": "Um encontro cheio de cor, carinho e amor. Venha celebrar a chegada da Aria."
     },
     "es": {
         "skip": "Ir a la invitación",
@@ -53,19 +51,17 @@
         "cardOverline": "un pedacito de cielo está por llegar",
         "cardEvent": "Baby shower de",
         "cardCaption": "pequeña en tamaño, infinita en amor.",
-        "eventMonth": "DICIEMBRE DE 2026",
         "rainbowAlt": "Arcoíris rosa, melocotón, amarillo, verde y lila con nubecitas sonrientes",
         "artSticker": "Queremos que formes parte de esta historia",
         "artHandnote": "¡hecho de amor!",
         "detailsLabel": "UN DÍA PARA GUARDAR EN EL CORAZÓN",
-        "pendingLabel": "12 de diciembre · un encuentro con cariño",
         "dateLabel": "CUÁNDO",
-        "dateValue": "Diciembre de 2026",
+        "calendarButton": "Añadir al calendario",
+        "dateValue": "Sábado, 12 de diciembre de 2026",
         "timeLabel": "A QUÉ HORA",
         "timeValue": "Sin prisa por ser felices",
         "timeNote": "Horario por confirmar",
         "locationLabel": "DÓNDE",
-        "venueRoom": "Salón de la iglesia",
         "directionsButton": "Cómo llegar",
         "betweenNote": "El mejor regalo es tenerte cerquita.",
         "loveOverline": "Ven y disfruta de este día con nosotros.",
@@ -75,7 +71,7 @@
         "sendLove": "Repartir un poquito de amor",
         "loveSent": "¡Un poquito de amor lo hace todo más bonito!",
         "pageTitle": "Baby shower de Aria · Un encuentro lleno de amor",
-        "pageDescription": "Un encuentro lleno de color, cariño y amor. Ven a celebrar la llegada de Aria en diciembre de 2026."
+        "pageDescription": "Un encuentro lleno de color, cariño y amor. Ven a celebrar la llegada de Aria."
     }
 };
   const config = window.ARIA_EVENT || {};
@@ -101,16 +97,66 @@
     if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
       const day = new Date(iso + "T12:00:00Z");
       if (!Number.isNaN(day.getTime())) {
-        $("#event-date").textContent = new Intl.DateTimeFormat(document.documentElement.lang, { day:"numeric",month:"long",year:"numeric",timeZone:"UTC" }).format(day);
-        $("#calendar-label").textContent = new Intl.DateTimeFormat(document.documentElement.lang, { weekday:"long",timeZone:"UTC" }).format(day);
-        $(".card-month").textContent = new Intl.DateTimeFormat(document.documentElement.lang, { day:"numeric",month:"long",year:"numeric",timeZone:"UTC" }).format(day).toLocaleUpperCase(language);
+        const formattedDate = new Intl.DateTimeFormat(document.documentElement.lang, { weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC" }).format(day);
+        $("#event-date").textContent = formattedDate.charAt(0).toLocaleUpperCase(document.documentElement.lang) + formattedDate.slice(1);
       }
     }
     const address = (config.address || "").split("\n");
     if (address[0]) $("#event-venue").textContent = config.venueTranslations?.[language] || config.venue || address[0];
     $("#event-address").textContent = (config.venue ? address : address.slice(1)).join("\n");
+    updateCalendarLink();
     if (remember) { try { localStorage.setItem("aria-language",language); } catch { /* Optional language preference. */ } }
   }
+
+  function calendarData() {
+    const iso = config.startsAt ? config.startsAt.slice(0, 10) : config.date;
+    const start = config.startsAt ? new Date(config.startsAt) : new Date(iso + "T00:00:00Z");
+    if (Number.isNaN(start.getTime())) return null;
+    const stamp = date => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    let dates;
+    if (config.startsAt) {
+      dates = ["DTSTART:" + stamp(start)];
+      const end = new Date(config.endsAt);
+      if (config.endsAt && end > start) dates.push("DTEND:" + stamp(end));
+    } else {
+      const end = new Date(start);
+      end.setUTCDate(end.getUTCDate() + 1);
+      dates = ["DTSTART;VALUE=DATE:" + stamp(start).slice(0, 8), "DTEND;VALUE=DATE:" + stamp(end).slice(0, 8)];
+    }
+    return { iso, dates, stamp, title: t("brand"), description: [t("pageDescription"), config.mapsUrl].filter(Boolean).join("\n\n"), address: [config.venue, config.address].filter(Boolean).join(", ").replace(/\n/g, ", ") };
+  }
+  function updateCalendarLink() {
+    const event = calendarData();
+    const menu = $(".calendar-menu");
+    menu.hidden = !event;
+    if (!event) return;
+    const dateValues = event.dates.map(line => line.slice(line.indexOf(":") + 1));
+    const params = new URLSearchParams({ action: "TEMPLATE", text: event.title, dates: dateValues.join("/"), details: event.description, location: event.address });
+    $("#google-calendar").href = "https://calendar.google.com/calendar/render?" + params;
+  }
+  function downloadCalendar() {
+    const event = calendarData();
+    if (!event) return;
+    const escape = value => value.replace(/\\/g, "\\\\").replace(/\r\n|\r|\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,");
+    const fold = line => {
+      const encoder = new TextEncoder();
+      let result = "", size = 0;
+      for (const char of line) {
+        const bytes = encoder.encode(char).length;
+        if (size + bytes > 75) { result += "\r\n "; size = 1; }
+        result += char; size += bytes;
+      }
+      return result;
+    };
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Cha da Aria//Calendar//" + language.toUpperCase(), "CALSCALE:GREGORIAN", "BEGIN:VEVENT", "UID:aria-" + event.iso + "@conectasolucoesweb.com", "DTSTAMP:" + event.stamp(new Date()), ...event.dates, "SUMMARY:" + escape(event.title), "DESCRIPTION:" + escape(event.description), "LOCATION:" + escape(event.address), "END:VEVENT", "END:VCALENDAR"];
+    const url = URL.createObjectURL(new Blob([lines.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = "aria-" + event.iso + ".ics";
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $(".calendar-menu").open = false;
+  }
+
   function directions() {
     let link;
     try { const url = new URL(config.mapsUrl || ""); if (["http:","https:"].includes(url.protocol)) link = url.href; } catch { /* Use the event address. */ }
@@ -139,6 +185,7 @@
   $$("[data-language]").forEach(button=>button.addEventListener("click",()=>setLanguage(button.dataset.language,true)));
   $$('[data-action="directions"]').forEach(button=>button.addEventListener("click",directions));
   $$('[data-action="love"]').forEach(button=>button.addEventListener("click",()=>celebrate()));
+  $$('[data-action="calendar"]').forEach(button=>button.addEventListener("click",downloadCalendar));
   const art=$(".hero-art"),card=$("#invitation-card");
   art.addEventListener("pointermove",event=>{
     if(motion.matches || event.pointerType!=="mouse") return;

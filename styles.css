@@ -84,7 +84,6 @@ h1 em{font-weight:400;color:var(--terracotta)}
 .card-divider{width:50%;display:flex;align-items:center;gap:12px;color:#b34b79;margin:20px 0 16px}
 .card-divider span{height:1px;background:#dfb3c0;flex:1}
 .card-divider svg{width:10px;height:10px;fill:currentColor;stroke:none}
-.card-month{margin:0;font-size:16px;line-height:1.6;letter-spacing:.5px;font-weight:500;color:#754257}
 .card-colors{display:flex;gap:6px;justify-content:center;margin-top:16px}
 .card-colors i{height:5px;width:5px;border-radius:50%;background:var(--pink)}
 .card-colors i:nth-child(2){background:var(--peach)}.card-colors i:nth-child(3){background:var(--yellow)}.card-colors i:nth-child(4){background:var(--mint)}.card-colors i:nth-child(5){background:var(--lavender)}
@@ -110,8 +109,6 @@ h1 em{font-weight:400;color:var(--terracotta)}
 .event-details{position:relative;scroll-margin-top:35px}
 .details-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-bottom:22px;padding-inline:2px}
 .small-label{font-size:16px;letter-spacing:1px;color:var(--ink);font-weight:600;line-height:1.6}
-.pending-label{display:inline-flex;align-items:center;gap:10px;font-size:16px;line-height:1.6;color:var(--muted)}
-.status-dot{width:5px;height:5px;border-radius:50%;background:#ba6791;box-shadow:0 0 0 3px #f5c7dc}
 .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:0}
 .detail-item{display:flex;align-items:center;gap:20px;padding:28px;border:1px solid #edb59c;border-radius:18px;background:#fbd6c2;box-shadow:0 4px 0 #d4a19109}
 .detail-item>div{min-width:0}
@@ -255,7 +252,6 @@ textarea{resize:vertical;min-height:65px;max-height:160px}
   .art-handnote span{font-size:24px}
   .details-heading{justify-content:center;text-align:center;gap:12px;margin-bottom:20px}
   .small-label{font-size:16px;letter-spacing:.7px}
-  .pending-label{justify-content:center;font-size:16px}
   .detail-grid{grid-template-columns:minmax(0,1fr);gap:16px}
   .detail-item{padding:24px;gap:16px;align-items:flex-start}
   .detail-icon{width:42px;height:44px;flex-basis:42px}
@@ -298,3 +294,11 @@ textarea{resize:vertical;min-height:65px;max-height:160px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.entrance{opacity:1;transform:none}.rainbow-arcs path{stroke-dashoffset:0}.invitation-card{will-change:auto}}
 
 #event-address{white-space:pre-line;margin:5px 0 9px;line-height:1.6}
+
+.calendar-menu{margin-top:12px}
+.calendar-menu summary{cursor:pointer;list-style:none}
+.calendar-menu summary::-webkit-details-marker{display:none}
+.calendar-menu summary:focus-visible{outline:2px solid var(--terracotta);outline-offset:4px}
+.calendar-options{display:grid;gap:4px;margin-top:8px;padding:6px;border:1px solid var(--line);border-radius:12px;background:#fff6f9}
+.calendar-option{display:block;width:100%;border:0;border-radius:8px;background:transparent;padding:12px;text-align:left;font:inherit;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.calendar-option:hover{background:#f8d9e7}

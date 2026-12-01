@@ -16,6 +16,6 @@ window.ARIA_EVENT = {
     pt: "Igreja São José",
     es: "Igreja São José",
   },
-  address: "Lot. São José\nRua Vereado José Goulart",
+  address: "Loteamento São José\nRua Vereador José Goulart",
   mapsUrl: "https://maps.app.goo.gl/dgH89NcJ8yasY7Vp7",
 };
